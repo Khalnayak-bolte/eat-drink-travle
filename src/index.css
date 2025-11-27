@@ -1,0 +1,641 @@
+/* src/index.css */
+
+/* ---------------------------------------------------
+   Tailwind Layers
+---------------------------------------------------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------
+   Base Global Styling
+---------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Safe default for all images (no full-screen surprises) */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Limit big centered Eat Drink Travels logo in hero/footer */
+.hero-logo {
+  display: block;
+  margin: 1.5rem auto;
+  width: 60%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .hero-logo {
+    width: 40%;
+    max-width: 560px;
+  }
+}
+
+/* Footer-specific logo size */
+.footer-logo,
+footer img[alt="Eat Drink Travels"] {
+  width: 96px;
+  max-width: 20vw;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------
+   Smooth Theme Transitions (only colors/shadows)
+---------------------------------------------------- */
+* {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+
+/* ---------------------------------------------------
+   Typography Helpers
+---------------------------------------------------- */
+.title-serif {
+  font-family: var(--font-serif);
+}
+
+.text-muted {
+  color: var(--color-muted-foreground);
+}
+
+/* ---------------------------------------------------
+   Card Helpers
+---------------------------------------------------- */
+.card {
+  background: var(--color-card);
+  color: var(--color-card-foreground);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+}
+
+/* ---------------------------------------------------
+   Button Styles
+---------------------------------------------------- */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-outline {
+  border: 1px solid var(--color-border);
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  background: transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--color-secondary);
+}
+
+/* ---------------------------------------------------
+   Utility Helpers
+---------------------------------------------------- */
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Divider line (used in hero) */
+.divider {
+  width: 4rem;
+  height: 2px;
+  background: var(--color-border);
+  margin: 1.2rem 0;
+}
+
+/* ---------------------------------------------------
+   Navbar + Neon Underline
+---------------------------------------------------- */
+
+/* Navbar: clamp any image inside (logo) */
+.site-navbar img {
+  height: 48px;
+  width: auto;
+  max-width: 180px;
+  object-fit: contain;
+}
+
+/* Navbar container */
+.site-navbar {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+/* Inner layout */
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Logo */
+.site-logo,
+header img[alt="Logo"],
+header img[alt="logo"] {
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Center nav links */
+.navbar-center {
+  flex: 1;
+  text-align: center;
+}
+
+.nav-links {
+  display: inline-flex;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.nav-links li {
+  margin: 0;
+}
+
+/* Base link styles (RGB neon underline) */
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: var(--color-foreground);
+  font-weight: 600;
+  padding: 0.35rem 0.5rem;
+  display: inline-block;
+  transition: color 0.2s ease;
+}
+
+/* Hidden underline base */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    red,
+    lime,
+    cyan,
+    blue,
+    magenta,
+    red
+  );
+  background-size: 400% 400%;
+  border-radius: 3px;
+  box-shadow: 0 0 8px rgba(255, 0, 0, 0.7),
+    0 0 12px rgba(0, 255, 0, 0.7),
+    0 0 16px rgba(0, 150, 255, 0.7);
+  transition: width 0.3s ease-out;
+  animation: rgbGlow 3s linear infinite;
+}
+
+/* Hover underline */
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Active link ALWAYS underlined */
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Glow text on hover */
+.nav-links a:hover {
+  text-shadow: 0 0 6px red, 0 0 8px cyan, 0 0 10px lime;
+  color: var(--color-foreground);
+}
+
+/* CTA link */
+.nav-cta {
+  border: 1px solid var(--color-border);
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+}
+
+/* Right side (theme toggle etc.) */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* RGB glow animation */
+@keyframes rgbGlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Responsive navbar tweaks */
+@media (max-width: 900px) {
+  .navbar-inner {
+    padding: 0.5rem;
+  }
+  .site-logo {
+    height: 40px;
+  }
+  .nav-links {
+    gap: 0.8rem;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+  }
+  .navbar-center {
+    order: 2;
+  }
+  .navbar-right {
+    order: 3;
+    justify-content: flex-end;
+  }
+  .navbar-left {
+    order: 1;
+  }
+}
+
+/* ---------------------------------------------------
+   Hero / Hero Image Helpers
+---------------------------------------------------- */
+
+/* Only used when you explicitly give className="hero-image" */
+.hero-image {
+  max-width: 820px;
+  width: 90%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 1.25rem auto;
+}
+
+/* Smaller hero cap on tiny screens */
+@media (max-width: 640px) {
+  .hero-image {
+    max-height: 360px;
+  }
+}
+
+/* ---------------------------------------------------
+   Marquee / Client Row
+---------------------------------------------------- */
+
+/* Generic marquee (smooth horizontal scroll) */
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  will-change: transform;
+  animation: marquee 22s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .marquee__inner {
+    animation-duration: 28s;
+  }
+}
+
+@media (max-width: 400px) {
+  .marquee__inner {
+    animation-duration: 34s;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Prevent image selection while scrolling */
+.marquee__inner img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Clients marquee row */
+.clients-marquee {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  align-items: center;
+}
+
+/* client image inside marquee */
+.clients-marquee img,
+.client-img,
+.client-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 4px solid rgba(128, 64, 128, 0.18);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  scroll-snap-align: center;
+}
+
+/* Optional oval client look */
+.client-img.oval {
+  border-radius: 40%;
+}
+
+/* ---------------------------------------------------
+   Testimonials
+---------------------------------------------------- */
+
+.testimonials-section {
+  /* scope for animations & avatars */
+}
+
+/* Card base animation state */
+.testimonials-section .testimonial-card {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    transform 620ms cubic-bezier(.2,.9,.3,1) var(--delay),
+    opacity 520ms ease var(--delay),
+    box-shadow 220ms ease;
+  will-change: transform, opacity;
+  --delay: 0ms;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* In-view state */
+.testimonials-section .testimonial-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Avatar animation */
+.testimonials-section .testimonial-avatar {
+  width: 120px;
+  height: 120px;
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+  transform: translateY(-18px);
+  opacity: 0;
+  transition:
+    transform 620ms cubic-bezier(.2,.9,.3,1) var(--delay),
+    opacity 520ms ease var(--delay);
+  border-radius: 9999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Content animation */
+.testimonials-section .testimonial-content {
+  transform: translateY(12px);
+  opacity: 0;
+  transition:
+    transform 620ms cubic-bezier(.2,.9,.3,1) calc(var(--delay) + 90ms),
+    opacity 520ms ease calc(var(--delay) + 90ms);
+}
+
+/* In-view avatar/content */
+.testimonials-section .testimonial-card.in-view .testimonial-avatar {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.testimonials-section .testimonial-card.in-view .testimonial-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Hover lift */
+.testimonials-section .testimonial-card:hover {
+  transform: translateY(-4px);
+  transition: transform 220ms ease;
+}
+
+/* Responsive avatar size */
+@media (min-width: 768px) {
+  .testimonials-section .testimonial-avatar {
+    width: 140px;
+    height: 140px;
+    max-width: 140px;
+    max-height: 140px;
+  }
+}
+
+/* ---------------------------------------------------
+   Blog Cards / Thumbnails
+---------------------------------------------------- */
+
+.blog-card {
+  align-items: flex-start;
+}
+
+/* Blog image controlled sizing */
+.blog-image {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .blog-image {
+    width: 260px;
+    height: 180px;
+  }
+}
+
+/* Extra safety for blog card images */
+.blog-card img,
+.blog-preview img {
+  max-width: 260px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+/* Small alternative thumbnail */
+.blog-thumb {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------
+   Footer + Social Icons
+---------------------------------------------------- */
+
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* Small footer logo (extra helper) */
+.footer .logo,
+.footer-logo {
+  width: 96px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Footer social icon wrapper */
+footer a[href*="instagram"],
+footer a[href*="tiktok"],
+footer a[href*="linkedin"],
+footer a[href*="twitter"],
+footer .social-icon {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+  background: var(--color-card) !important;
+  box-shadow: none !important;
+}
+
+/* Inner social icon image */
+footer a[href*="instagram"] img,
+footer a[href*="tiktok"] img,
+footer a[href*="linkedin"] img,
+footer a[href*="twitter"] img,
+footer .social-icon img {
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
+  object-fit: contain !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* Smaller icons on very small screens */
+@media (max-width: 640px) {
+  footer a[href*="instagram"],
+  footer a[href*="tiktok"],
+  footer a[href*="linkedin"],
+  footer a[href*="twitter"],
+  footer .social-icon {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+  }
+
+  footer a[href*="instagram"] img,
+  footer a[href*="tiktok"] img,
+  footer a[href*="linkedin"] img,
+  footer a[href*="twitter"] img,
+  footer .social-icon img {
+    width: 16px !important;
+    height: 16px !important;
+  }
+}
+
+/* Social hover polish */
+footer a[href*="instagram"]:hover,
+footer a[href*="tiktok"]:hover,
+footer a[href*="linkedin"]:hover,
+footer a[href*="twitter"]:hover,
+footer .social-icon:hover {
+  transform: translateY(-3px) scale(1.04);
+  transition: transform 160ms ease;
+}
+
+/* ---------------------------------------------------
+   Inline Logos (generic)
+---------------------------------------------------- */
+
+.inline-logo {
+  width: 48px;
+  height: auto;
+  display: inline-block;
+  vertical-align: middle;
+}

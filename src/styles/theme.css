@@ -1,0 +1,242 @@
+/* src/styles/theme.css
+   ---------------------
+   Semantic theme variables for Eat Drink Travels
+   - Light theme (default) uses your brand colors
+   - Dark theme (optional)
+   - Mapping ensures --color-* variables always reflect the current theme.
+*/
+
+/* ---------------------------
+   LIGHT THEME (default)
+   --------------------------- */
+:root {
+  /* Core background & text (YOUR BRAND COLORS) */
+  --background: #fbfafb;
+  --foreground: #0f1724; /* near-black for high contrast */
+
+  /* Surfaces */
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  /* Popovers / overlays */
+  --popover: #f8fafc;
+  --popover-foreground: #0f1724;
+
+  /* Primary / Accent (YOUR BRAND PRIMARY) */
+  --primary: #0e4d64; /* brand darker teal */
+  --primary-foreground: #ffffff;
+
+  --secondary: #7c3aed; /* violet-600 */
+  --secondary-foreground: #ffffff;
+
+  --muted: #f1f5f9; /* slate-100 */
+  --muted-foreground: #6b7280; /* your muted-foreground */
+
+  --accent: #06b6d4; /* generic teal accent */
+  --accent-foreground: #ffffff;
+
+  --destructive: #ef4444; /* red-500 */
+  --destructive-foreground: #ffffff;
+
+  /* Borders, inputs, rings (tuned to your primary/border) */
+  --border: rgba(14,77,100,0.06);
+  --input: #f8fafc;
+  --ring: rgba(14,77,100,0.2);
+
+  /* Charts / misc */
+  --chart-1: #06b6d4;
+  --chart-2: #7c3aed;
+  --chart-3: #f59e0b;
+  --chart-4: #10b981;
+  --chart-5: #ef4444;
+
+  /* Sidebar specifics (if used) */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f1724;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: rgba(15,23,36,0.06);
+  --sidebar-ring: rgba(124,58,237,0.08);
+
+  /* NEW: bold gradient accents used for buttons/hero (your snippet) */
+  --accent-1: #6346f1; /* violet */
+  --accent-2: #f0ac1a; /* warm gold */
+}
+
+/* ---------------------------
+   DARK THEME overrides
+   --------------------------- */
+/* Applied when <html> (or any root element) has the 'dark' class */
+.dark {
+  --background: #0b1220; /* very dark navy */
+  --foreground: #e6eef6; /* very light text */
+
+  --card: #071126;
+  --card-foreground: #e6eef6;
+
+  --popover: #071829;
+  --popover-foreground: #e6eef6;
+
+  --primary: #38bdf8; /* lighter sky for contrast on dark bg */
+  --primary-foreground: #022032;
+
+  --secondary: #a78bfa;
+  --secondary-foreground: #0b1220;
+
+  --muted: #0f1724;
+  --muted-foreground: #94a3b8;
+
+  --accent: #06b6d4;
+  --accent-foreground: #022032;
+
+  --destructive: #f97316; /* orange-ish for visibility on dark */
+  --destructive-foreground: #071126;
+
+  --border: rgba(255,255,255,0.04);
+  --input: #071226;
+  --ring: rgba(56,189,248,0.12);
+
+  --chart-1: #06b6d4;
+  --chart-2: #a78bfa;
+  --chart-3: #f59e0b;
+  --chart-4: #34d399;
+  --chart-5: #fb7185;
+
+  --sidebar: #071226;
+  --sidebar-foreground: #e6eef6;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: rgba(255,255,255,0.04);
+  --sidebar-ring: rgba(167,139,250,0.06);
+
+  /* Dark equivalents for your gradient accents (nice contrast) */
+  --accent-1: #a78bfa;
+  --accent-2: #fbbf24;
+}
+
+/* ---------------------------
+   Mapping: make --color-* mirror --*
+   ---------------------------
+   Many of your components use variables like --color-background, --color-foreground, etc.
+   This mapping ensures those always resolve to the current theme values (light or dark).
+*/
+:root {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* NEW: expose your two gradient accents for Tailwind arbitrary values */
+  --color-accent-1: var(--accent-1);
+  --color-accent-2: var(--accent-2);
+}
+
+/* ---------------------------
+   Global helper styles that use the variables
+   --------------------------- */
+
+/* Apply background & foreground to body/html so Tailwind-less components still react */
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+/* Smooth transitions for surface changes */
+:root,
+.dark {
+  --transition-fast: 150ms;
+  --transition-normal: 220ms;
+  --transition-slow: 350ms;
+}
+
+/* Generic surface helper classes (useful in non-tailwind parts) */
+.bg-app {
+  background-color: var(--color-background) !important;
+}
+.text-app {
+  color: var(--color-foreground) !important;
+}
+
+/* Card surface */
+.card {
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  border: 1px solid var(--color-border);
+  transition:
+    background-color var(--transition-normal) ease,
+    color var(--transition-normal) ease,
+    border-color var(--transition-normal) ease;
+}
+
+/* Inputs */
+.input {
+  background-color: var(--color-input);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  transition:
+    background-color var(--transition-fast) ease,
+    border-color var(--transition-fast) ease;
+}
+
+/* Buttons primary */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: none;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+/* Small utility to visually debug theme values (dev only) */
+.theme-debug {
+  padding: 8px;
+  border-radius: 6px;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  color: var(--color-foreground);
+  font-size: 12px;
+}
+
+/* ---------------------------
+   End of theme.css
+   --------------------------- */
